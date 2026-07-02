@@ -11,7 +11,13 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@fontsource/ballet": "^5.2.8",
+    "@fontsource/meddon": "^5.2.8",
+    "@fontsource/monsieur-la-doulaise": "^5.2.8",
     "express-session": "^1.18.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-draggable": "^4.7.0",
     "react-router-dom": "^7.10.1"
   }
 }

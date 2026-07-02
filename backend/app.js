@@ -2,11 +2,6 @@ const express = require('express');
 const cors = require('cors');
 const session = require('express-session');
 
-const authRoutes = require('./src/routes/auth.routes');
-const clothesRoutes = require('./src/routes/clothes.routes');
-const outfitsRoutes = require('./src/routes/outfits.routes');
-const listsRoutes = require('./src/routes/lists.routes');
-
 const app = express();
 
 app.use(cors({ origin: "http://localhost:3000", credentials: true }));
@@ -20,9 +15,7 @@ app.use(session({
 }));
 
 // Routes
-app.use('/auth', authRoutes);
-app.use('/clothes', clothesRoutes);
-app.use('/outfits', outfitsRoutes);
-app.use('/lists', listsRoutes);
+//app.use('/auth', authRoutes);
+
 
 module.exports = app;
