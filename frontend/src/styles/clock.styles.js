@@ -14,7 +14,7 @@ export const baseGlassHour = {
     borderRadius: 5,
     padding: 2,
     color: "white",
-    boxShadow: "0 10px 40px rgba(0,0,0,0.4)",
+    boxShadow: "0 10px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.15)",
     cursor: "grab",
     userSelect: "none",
 };
@@ -28,7 +28,7 @@ export const baseGlassDate = {
     borderRadius: 5,
     padding: 2,
     color: "white",
-    boxShadow: "0 10px 40px rgba(0,0,0,0.4)",
+    boxShadow: "0 10px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.15)",
     cursor: "grab",
     userSelect: "none",
 };

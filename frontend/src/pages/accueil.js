@@ -4,16 +4,9 @@ import { useNavigate } from "react-router-dom";
 import "@fontsource/ballet";
 
 import Clock from "../component/clockTime";
+import Music from "../component/music";
 
 function Accueil() {
-
-  // Force le body et html à occuper toute la largeur/hauteur
-  useEffect(() => {
-    document.body.style.margin = "0";
-    document.body.style.padding = "0";
-    document.documentElement.style.width = "100%";
-    document.documentElement.style.height = "100%";
-  }, []);
 
   const navigate = useNavigate();
 
@@ -31,6 +24,7 @@ function Accueil() {
       }}
     >
       <Clock />
+      <Music />
     </Box>
   );
 }
