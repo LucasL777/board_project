@@ -9,9 +9,14 @@ import {
   title,
   timeStyle,
   dateStyle,
+  mergedDateStyle,
   dayStyle,
   monthStyle,
   dateRowStyle,
+  timeZoneStyle,
+  mergedTimeColumnStyle,
+  mergedDividerStyle,
+  mergedDateColumnStyle,
 } from "../styles/clock.styles";
 
 // 🔤 met une majuscule au début (locale-safe pour les accents fr)
@@ -20,6 +25,15 @@ const capitalize = (str) => str.charAt(0).toLocaleUpperCase("fr-FR") + str.slice
 // 📅 "Jeu." / "Juil." — diminutifs jour et mois, capitalisés
 const shortWeekday = (d) => capitalize(d.toLocaleDateString("fr-FR", { weekday: "short" }));
 const shortMonth = (d) => capitalize(d.toLocaleDateString("fr-FR", { month: "short" }));
+
+// 🌍 "UTC+2" — dérivé du fuseau du navigateur, formaté en fr-FR
+const getTimeZoneLabel = (d) => {
+  const parts = new Intl.DateTimeFormat("fr-FR", {
+    timeZoneName: "shortOffset",
+  }).formatToParts(d);
+  const tz = parts.find((p) => p.type === "timeZoneName");
+  return tz ? tz.value : "";
+};
 
 export default function ClockWidget() {
   const [time, setTime] = useState(new Date());
@@ -177,20 +191,33 @@ export default function ClockWidget() {
           onDoubleClick={merged ? unmerge : undefined}
           sx={merged ? mergedStyle : boxStyle}
         >
-          <Typography sx={title}>HORLOGE</Typography>
-
-          <Typography sx={timeStyle}>
-            {time.toLocaleTimeString("fr-FR")}
-          </Typography>
-
-          {merged && (
+          {merged ? (
             <>
-              <Box sx={dateRowStyle}>
-                <Typography sx={dayStyle}>{shortWeekday(time)}</Typography>
-                <Typography sx={monthStyle}>{shortMonth(time)}</Typography>
+              <Box sx={mergedTimeColumnStyle}>
+                <Typography sx={title}>HORLOGE</Typography>
+                <Typography sx={timeStyle}>
+                  {time.toLocaleTimeString("fr-FR")}
+                </Typography>
+                <Typography sx={timeZoneStyle}>{getTimeZoneLabel(time)}</Typography>
               </Box>
-              <Typography sx={dateStyle}>
-                {time.toLocaleDateString("fr-FR", { day: "numeric" })}
+
+              <Box sx={mergedDividerStyle} />
+
+              <Box sx={mergedDateColumnStyle}>
+                <Box sx={dateRowStyle}>
+                  <Typography sx={dayStyle}>{shortWeekday(time)}</Typography>
+                  <Typography sx={monthStyle}>{shortMonth(time)}</Typography>
+                </Box>
+                <Typography sx={mergedDateStyle}>
+                  {time.toLocaleDateString("fr-FR", { day: "numeric" })}
+                </Typography>
+              </Box>
+            </>
+          ) : (
+            <>
+              <Typography sx={title}>HORLOGE</Typography>
+              <Typography sx={timeStyle}>
+                {time.toLocaleTimeString("fr-FR")}
               </Typography>
             </>
           )}
