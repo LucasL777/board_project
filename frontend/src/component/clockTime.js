@@ -3,12 +3,23 @@ import { useState, useEffect, useRef } from "react";
 import { Box, Typography } from "@mui/material";
 import {
   boxStyle,
+  baseGlassDate,
   mergedStyle,
   hiddenDateStyle,
   title,
   timeStyle,
   dateStyle,
+  dayStyle,
+  monthStyle,
+  dateRowStyle,
 } from "../styles/clock.styles";
+
+// 🔤 met une majuscule au début (locale-safe pour les accents fr)
+const capitalize = (str) => str.charAt(0).toLocaleUpperCase("fr-FR") + str.slice(1);
+
+// 📅 "Jeu." / "Juil." — diminutifs jour et mois, capitalisés
+const shortWeekday = (d) => capitalize(d.toLocaleDateString("fr-FR", { weekday: "short" }));
+const shortMonth = (d) => capitalize(d.toLocaleDateString("fr-FR", { month: "short" }));
 
 export default function ClockWidget() {
   const [time, setTime] = useState(new Date());
@@ -173,13 +184,15 @@ export default function ClockWidget() {
           </Typography>
 
           {merged && (
-            <Typography sx={dateStyle}>
-              {time.toLocaleDateString("fr-FR", {
-                weekday: "long",
-                day: "numeric",
-                month: "long",
-              })}
-            </Typography>
+            <>
+              <Box sx={dateRowStyle}>
+                <Typography sx={dayStyle}>{shortWeekday(time)}</Typography>
+                <Typography sx={monthStyle}>{shortMonth(time)}</Typography>
+              </Box>
+              <Typography sx={dateStyle}>
+                {time.toLocaleDateString("fr-FR", { day: "numeric" })}
+              </Typography>
+            </>
           )}
         </Box>
       </Draggable>
@@ -193,13 +206,13 @@ export default function ClockWidget() {
         onStop={(_, d) => !merged && setDatePos({ x: d.x, y: d.y })}
         disabled={merged}
       >
-        <Box ref={dateRef} sx={merged ? hiddenDateStyle : boxStyle}>
+        <Box ref={dateRef} sx={merged ? hiddenDateStyle : baseGlassDate}>
+          <Box sx={dateRowStyle}>
+            <Typography sx={dayStyle}>{shortWeekday(time)}</Typography>
+            <Typography sx={monthStyle}>{shortMonth(time)}</Typography>
+          </Box>
           <Typography sx={dateStyle}>
-            {time.toLocaleDateString("fr-FR", {
-              weekday: "long",
-              day: "numeric",
-              month: "long",
-            })}
+            {time.toLocaleDateString("fr-FR", { day: "numeric" })}
           </Typography>
         </Box>
       </Draggable>
